@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "DSLR"
+description = "The 42 DSLR project."
+readme = "README.md"
+version = "0.0.0"
+requires-python = ">= 3.13"
+dependencies = [
+"tox"
+]
+authors = [
+{ name = "Vincent MONTÉCOT", email = "11329528+vmonteco@users.noreply.github.com" },
+{ name = "cfracie" },
+]
+
+[project.scripts]
+describe = "describe:main"
+
+[dependency-groups]
+code-sanity = ["black"]
+tests = ["tox"]
+
+[tool.tox]
+minversion = "4"
+env_list = [
+"code-sanity",
+"test-3.13",
+"test-3.14",
+]
+
+[tool.tox.env_run_base]
+# default_base_python = ["3.14", "3.13"]
+
+[tool.tox.env_base.test]
+description = "test"
+factors = [["3.13", "3.14"]]
+deps = ["pytest>=9"]
+commands = [["pytest"]]
+
+[tool.tox.env.code-sanity]
+description = "Run tools to check code sanity."
+skip_install = true
+deps = ["mypy", "flake8", "isort", "black"]
+commands = [["isort", "-c", "."], ["mypy", "."], ["flake8"], ["black", "--check", "."]]
+
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.black]
+target-version = ["py313", "py314"]
+line-length = 79
+
+[tool.mypy]
