@@ -8,3 +8,7 @@ __pycache__/
 *.pyc
 .python-version
 *.egg-info/
+
+# datasets:
+*.csv
+*.tgz
