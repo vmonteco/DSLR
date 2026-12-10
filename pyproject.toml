@@ -8,9 +8,6 @@ description = "The 42 DSLR project."
 readme = "README.md"
 version = "0.0.0"
 requires-python = ">= 3.13"
-dependencies = [
-"tox"
-]
 authors = [
 { name = "Vincent MONTÉCOT", email = "11329528+vmonteco@users.noreply.github.com" },
 { name = "cfracie" },
@@ -20,8 +17,16 @@ authors = [
 describe = "describe:main"
 
 [dependency-groups]
+dev = [
+"pytest>=9",
+"black",
+"mypy",
+"isort",
+"tox>=4.68.3",
+"flake8",
+]
 code-sanity = ["black"]
-tests = ["tox"]
+checks = ["tox>=4.68.3"]
 
 [tool.tox]
 minversion = "4"

@@ -3,9 +3,7 @@
 from typing import Tuple
 
 
-import .types as types
-
-import os
+from . import types as types
 
 def read_csv(csv_file: str | os.PathLike) -> "DataFrame":
     raise NotImplementedError()
