@@ -1,8 +1,7 @@
 """Types definitions."""
 
-from typing import Any
-
 import os
 import sys
+from typing import Any
 
 path = Any
