@@ -11,6 +11,7 @@ pkgs.mkShell {
   VENV=.venv
   [[ -d $VENV ]] || python -m venv $VENV
   source $VENV/bin/activate
+  pip install --upgrade pip
   pip install --group dev
   '';
 }
