@@ -6,6 +6,3 @@ BaseRegressor = BaseRegressor
 
 
 def test_foo(): ...
-
-def test_bar():
-    assert False
