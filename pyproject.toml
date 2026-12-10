@@ -49,7 +49,12 @@ commands = [["pytest"]]
 description = "Run tools to check code sanity."
 skip_install = true
 deps = ["mypy", "flake8", "isort", "black"]
-commands = [["isort", "-c", "."], ["mypy", "."], ["flake8"], ["black", "--check", "."]]
+commands = [
+["isort", "-c", "."],
+["mypy", "."],
+["flake8"],
+["black", "--check", "."]
+]
 
 [tool.pytest]
 minversion = "9.0"
