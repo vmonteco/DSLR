@@ -24,6 +24,7 @@ dev = [
 "isort",
 "tox>=4.68.3",
 "flake8",
+"jedi",
 ]
 code-sanity = ["black"]
 checks = ["tox>=4.68.3"]

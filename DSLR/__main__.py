@@ -4,7 +4,6 @@
 DSLR project module.
 """
 
-
 def main():
     print("Describe main")
 

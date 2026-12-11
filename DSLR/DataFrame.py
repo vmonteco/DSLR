@@ -5,9 +5,6 @@ from typing import Tuple
 from . import types as types
 
 
-def read_csv(csv_file: str | os.PathLike) -> "DataFrame":
-    raise NotImplementedError()
-
 class DataFrame:
     # Should we add type infos with each header name?
     headers: Tuple[str, ...]
@@ -44,3 +41,8 @@ class DataFrame:
     # Filter columns?
     def filter_columns(self, ...) -> "DataFrame":
         raise NotImplementedError()
+
+
+def read_csv(csv_file: str | os.PathLike) -> DataFrame:
+    """Create a DataFrame from the data from csv_file."""
+    raise NotImplementedError()

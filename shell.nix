@@ -8,6 +8,7 @@ pkgs.mkShell {
   ];
   
   shellHook = ''
+  alias emacs="emacs -nw"
   VENV=.venv
   [[ -d $VENV ]] || python -m venv $VENV
   source $VENV/bin/activate
