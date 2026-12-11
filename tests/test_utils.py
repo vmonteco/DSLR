@@ -18,8 +18,8 @@ import pytest
     "values,expected",
     [
         ([], 0),
-        ([1, 2, 3], 3)
-        ([42] * 42, 42)
+        ([1, 2, 3], 3),
+        ([42] * 42, 42),
     ]
 )
 def test_count(values: Sequence, expected: int):
@@ -28,11 +28,9 @@ def test_count(values: Sequence, expected: int):
 class StatFuncTestClass:
     function: Callable[[Sequence[Number]], Number]
 
-    @abstractmethod
     def test_case(self, values: Sequence[Number], expected) -> None:
         assert self.function(values) == expected
 
-    @abstractmethod
     def test_error(self, values: Sequence[Number], exception) -> None:
         with pytest.raises(exception):
             self.function(values)
@@ -46,7 +44,7 @@ class TestMean:
             ([3, 2, 1], 2),
             ([1], 1),
             ([1, 1, 1], 1),
-            ([i for i in range(100)], 49.5]
+            ([i for i in range(100)], 49.5),
         ]
     )
     def test_mean(self, values, expected):
@@ -56,14 +54,14 @@ class TestMean:
         with pytest.raises(ValueError):
             mean([])
         
-@pytest.mark.xfail(raises=NotImplementedError)
-@pytest.mark.parametrize(
-    "values,expected",
-    [
-        ([], 
-    ]
-)
-def test_mean():
+# @pytest.mark.xfail(raises=NotImplementedError)
+# @pytest.mark.parametrize(
+#     "values,expected",
+#     [
+#         ([], 
+#     ]
+# )
+# def test_mean():
     
 
 @pytest.mark.xfail(raises=NotImplementedError)

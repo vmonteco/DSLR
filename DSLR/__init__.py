@@ -1,7 +1,6 @@
 """Tools library for the DSLR project."""
 
-from DataFrame import DataFrame, read_csv
-from utils import (
+from .utils import (
     count,
     first_quartile,
     maximum,

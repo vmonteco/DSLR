@@ -1,7 +1,7 @@
 """Basic data science functions."""
 
 from numbers import Number
-from typing import Sequance
+from typing import Sequence
 
 def count(values: Sequence) -> int:
     """Return number of values."""
