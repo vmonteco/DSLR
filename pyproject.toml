@@ -19,6 +19,7 @@ describe = "describe:main"
 [dependency-groups]
 dev = [
 "pytest>=9",
+"pytest-stub",
 "black",
 "mypy",
 "isort",
@@ -43,13 +44,13 @@ env_list = [
 [tool.tox.env_base.test]
 description = "test"
 factors = [["3.13", "3.14"]]
-deps = ["pytest>=9"]
+deps = ["pytest>=9", "pytest-stub"]
 commands = [["pytest"]]
 
 [tool.tox.env.code-sanity]
 description = "Run tools to check code sanity."
 skip_install = true
-deps = ["mypy", "flake8", "isort", "black"]
+deps = ["mypy", "flake8", "isort", "black", "pytest-stub", "flake8-pyproject"]
 commands = [
 ["isort", "-c", "."],
 ["mypy", "."],
@@ -67,3 +68,17 @@ target-version = ["py313", "py314"]
 line-length = 79
 
 [tool.mypy]
+
+[tool.flake8]
+max-line-length = 79
+count = true
+exclude = [
+".git",
+"__pycache__",
+".venv",
+".tox",
+"DSLR.egg-info",
+]
+
+[tool.isort]
+profile = "black"
