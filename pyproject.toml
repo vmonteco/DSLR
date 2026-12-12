@@ -3,7 +3,7 @@ requires = ["setuptools >= 77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "DSLR"
+name = "dslr"
 description = "The 42 DSLR project."
 readme = "README.md"
 version = "0.0.0"
@@ -26,6 +26,7 @@ dev = [
 "tox>=4.68.3",
 "flake8",
 "jedi",
+"pylint",
 ]
 code-sanity = ["black"]
 checks = ["tox>=4.68.3"]
@@ -50,12 +51,21 @@ commands = [["pytest"]]
 [tool.tox.env.code-sanity]
 description = "Run tools to check code sanity."
 skip_install = true
-deps = ["mypy", "flake8", "isort", "black", "pytest-stub", "flake8-pyproject"]
+deps = [
+"mypy",
+"flake8",
+"isort",
+"black",
+"pytest-stub",
+"flake8-pyproject",
+"pylint",
+]
 commands = [
 ["isort", "-c", "."],
-["mypy", "."],
 ["flake8"],
-["black", "--check", "."]
+["black", "--check", "."],
+["mypy", "."],
+["pylint", "dslr", "tests"],
 ]
 
 [tool.pytest]
@@ -82,3 +92,6 @@ exclude = [
 
 [tool.isort]
 profile = "black"
+
+[tool.pylint.main]
+ignore-paths = ['^.*[.]pyi$']

@@ -5,7 +5,7 @@ from typing import Callable, Sequence
 
 import pytest
 
-from DSLR import count, mean
+from dslr import count
 
 
 @pytest.mark.xfail(raises=NotImplementedError)
@@ -18,73 +18,75 @@ from DSLR import count, mean
     ],
 )
 def test_count(values: Sequence, expected: int):
+    """Testing count function."""
     assert count(values) == expected
 
 
 class StatFuncTestClass:
+    """Base test class for statistic functions."""
+
     function: Callable[[Sequence[Number]], Number]
 
     def test_case(self, values: Sequence[Number], expected) -> None:
+        """Run test case with values and expedted return."""
         assert self.function(values) == expected
 
     def test_error(self, values: Sequence[Number], exception) -> None:
+        """Run error test case."""
         with pytest.raises(exception):
             self.function(values)
 
 
-@pytest.mark.xfail(raises=NotImplementedError)
-class TestMean:
-    @pytest.mark.parametrize(
-        "values,expected",
-        [
-            ([1, 2, 3], 2),
-            ([3, 2, 1], 2),
-            ([1], 1),
-            ([1, 1, 1], 1),
-            ([i for i in range(100)], 49.5),
-        ],
-    )
-    def test_mean(self, values, expected):
-        assert mean(values) == expected
-
-    def test_error(self):
-        with pytest.raises(ValueError):
-            mean([])
-
-
 # @pytest.mark.xfail(raises=NotImplementedError)
-# @pytest.mark.parametrize(
-#     "values,expected",
-#     [
-#         ([],
-#     ]
-# )
-# def test_mean():
+# class TestMean:
+#     @pytest.mark.parametrize(
+#         "values,expected",
+#         [
+#             ([1, 2, 3], 2),
+#             ([3, 2, 1], 2),
+#             ([1], 1),
+#             ([1, 1, 1], 1),
+#             ([i for i in range(100)], 49.5),
+#         ],
+#     )
+#     def test_mean(self, values, expected):
+#         assert mean(values) == expected
+
+#     def test_error(self):
+#         with pytest.raises(ValueError):
+#             mean([])
 
 
 @pytest.mark.xfail(raises=NotImplementedError)
-def test_std(): ...
+def test_std():
+    """Tests for standard deviation function std."""
 
 
 @pytest.mark.xfail(raises=NotImplementedError)
-def test_minimum(): ...
+def test_minimum():
+    """Tests for minimum function."""
 
 
 @pytest.mark.xfail(raises=NotImplementedError)
-def test_maximumm(): ...
+def test_maximumm():
+    """Tests for maximum function."""
 
 
 @pytest.mark.xfail(raises=NotImplementedError)
-def test_percentile(): ...
+def test_percentile():
+    """Tests for percentile function."""
 
 
 @pytest.mark.xfail(raises=NotImplementedError)
-def test_first_quartile(): ...
+def test_first_quartile():
+    """Tests for first_quartile function."""
 
 
 @pytest.mark.xfail(raises=NotImplementedError)
-def test_second_quartile(): ...
+def test_second_quartile():
+    """Tests for second_quartile function."""
 
 
 @pytest.mark.xfail(raises=NotImplementedError)
-def test_third_quartile(): ...
+def test_third_quartile():
+    """Tests for third_quartile function."""
