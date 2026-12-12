@@ -10,6 +10,7 @@ __pycache__/
 *.egg-info/
 .tox/
 .venv/
+.coverage
 
 # datasets:
 *.csv

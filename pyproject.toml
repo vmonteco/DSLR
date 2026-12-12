@@ -27,6 +27,7 @@ dev = [
 "flake8",
 "jedi",
 "pylint",
+"coverage",
 ]
 code-sanity = ["black"]
 checks = ["tox>=4.68.3"]
@@ -45,8 +46,11 @@ env_list = [
 [tool.tox.env_base.test]
 description = "test"
 factors = [["3.13", "3.14"]]
-deps = ["pytest>=9", "pytest-stub"]
-commands = [["pytest"]]
+deps = ["pytest>=9", "pytest-stub", "coverage"]
+commands = [
+["coverage", "run", "-m", "pytest"],
+["coverage", "report"]
+]
 
 [tool.tox.env.code-sanity]
 description = "Run tools to check code sanity."
